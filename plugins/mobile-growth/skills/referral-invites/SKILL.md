@@ -39,3 +39,11 @@ Read [the experiment and failure case](references/experiment.md) before proposin
 [SwiftUI ShareLink](https://developer.apple.com/documentation/swiftui/sharelink) · [Android Sharesheet](https://developer.android.com/training/sharing/send) · [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [Google Play user data](https://support.google.com/googleplay/android-developer/answer/10144311?hl=en)
 
 Verify current platform, region and audience rules before release. Treat the proposed behavior as a hypothesis.
+
+## Existing PostHog setup
+
+Check for an existing PostHog SDK, analytics wrapper or authorized PostHog MCP connection during the audit. If present, follow [the integration guide](../../integrations/posthog/README.md). If this skill was copied alone, use the [public guide](https://github.com/eliseorobles/mobile-app-growth-skills/tree/main/plugins/mobile-growth/integrations/posthog). If absent, continue without installing analytics.
+
+**Group analysis** · Use an approved workspace grouping or aggregate on the backend. Inviter and recipient are different people. A same-person funnel will lose valid activations. Deduplicate rewards in the server ledger.
+
+Map `invite_opened`, `invite_redeemed`, `shared_action_done` to existing event names before proposing instrumentation. Use aggregate reads only within the authorized project. Return the event mapping, missing signals and a reproducible query or observed result. Do not emit test events or change a live flag or dashboard.

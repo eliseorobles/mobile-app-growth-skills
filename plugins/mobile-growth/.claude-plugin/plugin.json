@@ -1,7 +1,7 @@
 {
   "name": "mobile-growth",
-  "version": "1.0.0",
-  "description": "15 Claude Code skills for mobile app growth on iOS and Android, from paywall timing and credit limits to retention and ad measurement.",
+  "version": "1.1.0",
+  "description": "15 mobile app growth skills for iOS and Android with optional PostHog analytics, paywall experiments, subscription recovery and retention tests.",
   "author": {
     "name": "Eliseo Robles"
   },
@@ -14,6 +14,7 @@
     "paywalls",
     "subscriptions",
     "retention",
-    "app-monetization"
+    "app-monetization",
+    "posthog"
   ]
 }

@@ -39,3 +39,11 @@ Read [the experiment and failure case](references/experiment.md) before proposin
 [Google ML guide to re-ranking](https://developers.google.com/machine-learning/recommendation/dnn/re-ranking) · [Apple tracking and privacy](https://developer.apple.com/app-store/user-privacy-and-data-use/) · [Google Play user data](https://support.google.com/googleplay/android-developer/answer/10144311?hl=en)
 
 Verify current platform, region and audience rules before release. Treat the proposed behavior as a hypothesis.
+
+## Existing PostHog setup
+
+Check for an existing PostHog SDK, analytics wrapper or authorized PostHog MCP connection during the audit. If present, follow [the integration guide](../../integrations/posthog/README.md). If this skill was copied alone, use the [public guide](https://github.com/eliseorobles/mobile-app-growth-skills/tree/main/plugins/mobile-growth/integrations/posthog). If absent, continue without installing analytics.
+
+**Experiment** · Measure seven-day useful actions per assigned account, including fallback traffic. Break down cold starts and latency buckets. Keep scores and raw features outside event payloads.
+
+Map `decision_context`, `rank_exposed`, `useful_action` to existing event names before proposing instrumentation. Use aggregate reads only within the authorized project. Return the event mapping, missing signals and a reproducible query or observed result. Do not emit test events or change a live flag or dashboard.

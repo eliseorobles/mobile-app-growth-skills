@@ -13,6 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/decisions.test.mjs
+      - run: node --test tests/*.test.mjs
       - run: python3 tests/check.py
       - run: python3 tests/credits_test.py
+      - name: Exercise real PostHog SDK with an in-memory transport
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ph-fixture" --ignore-scripts --no-audit --no-fund posthog-node@6.13.5
+          node tests/posthog-sdk.mjs "$RUNNER_TEMP/ph-fixture"

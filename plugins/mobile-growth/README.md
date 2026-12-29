@@ -14,6 +14,8 @@ From the repository root, run `claude --plugin-dir ./plugins/mobile-growth`. Try
 /mobile-growth:checkout-recovery Trace a pending store purchase across app restart. Give me a test before changing code.
 ```
 
+Already using PostHog? The [optional PostHog integration](integrations/posthog/README.md) maps your existing instrumentation, prepares aggregate queries and supports feature flag experiments. Apps without PostHog use the same commands.
+
 Each skill includes an experiment, a synthetic example and a TypeScript decision function. Use the app’s existing architecture for any implementation. The plugin has no hooks or background services.
 
 [Full command index and installation](https://github.com/eliseorobles/mobile-app-growth-skills#readme) · [Sources and attribution](https://github.com/eliseorobles/mobile-app-growth-skills/blob/main/SOURCES.md)

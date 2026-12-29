@@ -39,3 +39,11 @@ Read [the experiment and failure case](references/experiment.md) before proposin
 [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [StoreKit review requests](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews) · [Google Play In-App Review](https://developer.android.com/guide/playcore/in-app-review)
 
 Verify current platform, region and audience rules before release. Treat the proposed behavior as a hypothesis.
+
+## Existing PostHog setup
+
+Check for an existing PostHog SDK, analytics wrapper or authorized PostHog MCP connection during the audit. If present, follow [the integration guide](../../integrations/posthog/README.md). If this skill was copied alone, use the [public guide](https://github.com/eliseorobles/mobile-app-growth-skills/tree/main/plugins/mobile-growth/integrations/posthog). If absent, continue without installing analytics.
+
+**Funnel** · Use eligibility to next task within 24 hours. Keep API attempts diagnostic. No event indicates a displayed review or submitted stars.
+
+Map `review_eligible`, `review_api_requested`, `next_task_finished` to existing event names before proposing instrumentation. Use aggregate reads only within the authorized project. Return the event mapping, missing signals and a reproducible query or observed result. Do not emit test events or change a live flag or dashboard.

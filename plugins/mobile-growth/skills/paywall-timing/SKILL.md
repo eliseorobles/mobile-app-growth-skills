@@ -39,3 +39,11 @@ Read [the experiment and failure case](references/experiment.md) before proposin
 [Apple subscriptions](https://developer.apple.com/app-store/subscriptions/) · [Play subscription lifecycles](https://developer.android.com/google/play/billing/subscriptions)
 
 Verify current platform, region and audience rules before release. Treat the proposed behavior as a hypothesis.
+
+## Existing PostHog setup
+
+Check for an existing PostHog SDK, analytics wrapper or authorized PostHog MCP connection during the audit. If present, follow [the integration guide](../../integrations/posthog/README.md). If this skill was copied alone, use the [public guide](https://github.com/eliseorobles/mobile-app-growth-skills/tree/main/plugins/mobile-growth/integrations/posthog). If absent, continue without installing analytics.
+
+**Funnel** · Compare preview to render to first verified charge within 14 days. Keep all eligible assignments in the experiment denominator and segment by entry point. Check prior entitlement before counting an interception.
+
+Map `value_visible`, `paywall_decided`, `paywall_rendered`, `first_paid` to existing event names before proposing instrumentation. Use aggregate reads only within the authorized project. Return the event mapping, missing signals and a reproducible query or observed result. Do not emit test events or change a live flag or dashboard.

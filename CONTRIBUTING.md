@@ -13,7 +13,7 @@ Start with a specific user action and the state where a recommendation fails. Sm
 Run from the repository root with Node 24 and Python 3.10 or newer.
 
 ```bash
-node --test tests/decisions.test.mjs
+node --test tests/*.test.mjs
 python3 tests/check.py
 python3 tests/credits_test.py
 ```
@@ -21,7 +21,7 @@ python3 tests/credits_test.py
 With TypeScript and Claude Code installed you can also check types and plugin packaging.
 
 ```bash
-tsc --strict --noEmit --target ES2022 --skipLibCheck plugins/mobile-growth/skills/*/examples/*.ts
+tsc --strict --noEmit --target ES2022 --skipLibCheck plugins/mobile-growth/skills/*/examples/*.ts plugins/mobile-growth/integrations/posthog/bridge.ts
 claude plugin validate .
 claude plugin validate ./plugins/mobile-growth --profile directory
 ```

@@ -30,7 +30,7 @@ class PackageTests(unittest.TestCase):
             self.assertRegex(slug, r'^[a-z0-9]+(-[a-z0-9]+)*$')
             self.assertTrue(40 < len(json.loads(fields['description'])) < 1024)
             self.assertIn('/mobile-growth:' + slug, index)
-            for term in ['iOS', 'Android', '## Deliver', 'references/experiment.md', 'examples/decision.ts']:
+            for term in ['iOS', 'Android', '## Deliver', 'references/experiment.md', 'examples/decision.ts', '## Existing PostHog setup', '../../integrations/posthog/README.md']:
                 self.assertIn(term, body)
             reference = (folder / 'references/experiment.md').read_text()
             for term in ['Primary measure', 'rollback', 'synthetic data', 'Regression']:

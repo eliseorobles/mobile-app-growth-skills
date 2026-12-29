@@ -4,6 +4,8 @@
 
 **15 open-source skills for iOS and Android** to help you decide when to show a paywall, recover interrupted purchases, keep users coming back and measure the revenue that follows. Each skill includes a decision table, tested TypeScript example, experiment plan and a failure case to reproduce.
 
+**Already using PostHog?** [Reuse your SDK and event names](plugins/mobile-growth/integrations/posthog/README.md) to analyze funnels, retention and experiments across all 15 skills.
+
 Created by [Eliseo Robles](https://github.com/eliseorobles) · [MIT](LICENSE) · [SwiftUI, Kotlin, React Native and Flutter examples](examples/platforms.md) · [Research notes](SOURCES.md)
 
 ## Install in Claude Code
@@ -20,6 +22,16 @@ For the two-step installation, use these commands in Claude Code.
 ```
 
 Open a fresh session in your app repository. The plugin adds no hooks, background jobs, analytics SDKs or MCP servers. There is no separate subscription for these skills. You need your own Claude Code access.
+
+## Use PostHog with Claude Code
+
+```text
+/mobile-growth:meta-trial-quality Match our existing PostHog events to trial starts, qualified trials and verified first payments. Compare mature cohorts by acquisition source. Give me the query and flag any missing data.
+```
+
+The plugin can inspect local SDK configuration without reading environment files or sending events. With authorized PostHog MCP access, Claude can check aggregate results. Without a connection, it can prepare the query offline. No additional client or API key is required to use the local tools.
+
+[PostHog setup guide](plugins/mobile-growth/integrations/posthog/README.md) · [15 measurement plans](plugins/mobile-growth/integrations/posthog/plans.json) · [TypeScript adapter](plugins/mobile-growth/integrations/posthog/bridge.ts)
 
 ## Try a checkout audit
 
@@ -89,19 +101,19 @@ cd mobile-app-growth-skills
 claude --plugin-dir ./plugins/mobile-growth
 ```
 
-To use only one skill, copy its entire folder from [the catalog](plugins/mobile-growth/skills) into your project’s `.claude/skills/` directory. A directly installed skill uses its short name, such as `/paywall-timing`. Avoid installing both copies in the same project.
+To use only one skill, copy its entire folder from [the catalog](plugins/mobile-growth/skills) into your project’s `.claude/skills/` directory. A directly installed skill uses its short name, such as `/paywall-timing`. For the optional offline PostHog tools, keep a checkout of the repository or use the complete plugin. Avoid installing both copies in the same project.
 
 ### Tests
 
 Run these from the repository root with Node 24 and Python 3.10 or newer. No package install is needed.
 
 ```bash
-node --test tests/decisions.test.mjs
+node --test tests/*.test.mjs
 python3 tests/check.py
 python3 tests/credits_test.py
 ```
 
-Tests cover decision functions, catalog consistency, local documentation links, cohort arithmetic and a [two-device race for the last eight credits](examples/credits.py). They do not predict revenue lift or replace device testing and store review.
+Tests cover PostHog consent and event mapping, decision functions, catalog consistency, local documentation links, cohort arithmetic and a [two-device race for the last eight credits](examples/credits.py). They do not predict revenue lift or replace device testing and store review.
 
 ## Scope and sources
 

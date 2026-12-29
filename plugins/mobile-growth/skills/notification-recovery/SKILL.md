@@ -39,3 +39,11 @@ Read [the experiment and failure case](references/experiment.md) before proposin
 [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [Apple notification permissions](https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications) · [Android notification permissions](https://developer.android.com/develop/ui/views/notifications/notification-permission)
 
 Verify current platform, region and audience rules before release. Treat the proposed behavior as a hypothesis.
+
+## Existing PostHog setup
+
+Check for an existing PostHog SDK, analytics wrapper or authorized PostHog MCP connection during the audit. If present, follow [the integration guide](../../integrations/posthog/README.md). If this skill was copied alone, use the [public guide](https://github.com/eliseorobles/mobile-app-growth-skills/tree/main/plugins/mobile-growth/integrations/posthog). If absent, continue without installing analytics.
+
+**Funnel** · Compare explicit request to useful task in seven days. Treat settings return as optional and segment by initial permission. Do not substitute device tokens for people.
+
+Map `reminder_requested`, `settings_returned`, `reminder_task_done` to existing event names before proposing instrumentation. Use aggregate reads only within the authorized project. Return the event mapping, missing signals and a reproducible query or observed result. Do not emit test events or change a live flag or dashboard.

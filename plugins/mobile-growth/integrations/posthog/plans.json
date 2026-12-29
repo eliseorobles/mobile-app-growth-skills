@@ -1,0 +1,137 @@
+{
+  "paywall-timing": {
+    "events": [
+      "value_visible",
+      "paywall_decided",
+      "paywall_rendered",
+      "first_paid"
+    ],
+    "view": "Funnel",
+    "analysis": "Compare preview to render to first verified charge within 14 days. Keep all eligible assignments in the experiment denominator and segment by entry point. Check prior entitlement before counting an interception."
+  },
+  "checkout-recovery": {
+    "events": [
+      "checkout_exit",
+      "access_confirmed",
+      "task_resumed"
+    ],
+    "view": "Funnel",
+    "analysis": "Break down the first exit by normalized outcome. Exclude pending cases from voluntary exits, then check seven-day payment and task return separately. An access restore is not necessarily a new payment."
+  },
+  "subscription-pricing": {
+    "events": [
+      "offer_set_resolved",
+      "plan_selected",
+      "purchase_verified"
+    ],
+    "view": "Experiment",
+    "analysis": "Compare plan mix by storefront within the assigned population. Reconcile day-35 proceeds and refunds in the store ledger, with one currency per comparison. Never multiply views by list price."
+  },
+  "ad-to-paywall": {
+    "events": [
+      "entry_resolved",
+      "demo_started",
+      "promised_task_done"
+    ],
+    "view": "Funnel",
+    "analysis": "Compare entry to promised output within 24 hours by approved campaign family. Preserve missing-attribution traffic as its own bucket. Do not read full URLs."
+  },
+  "credit-limits": {
+    "events": [
+      "balance_blocked",
+      "blocked_job_finished"
+    ],
+    "view": "Funnel",
+    "analysis": "Check 24-hour completion after a confirmed shortfall by free or paid route. Reconcile holds and reversals in the server ledger only. Do not forward ledger rows."
+  },
+  "returning-users": {
+    "events": [
+      "return_eligible",
+      "resume_decision",
+      "plan_finished"
+    ],
+    "view": "Retention",
+    "analysis": "Start at return eligibility. Count people completing on two distinct local days in the next seven days. Separate users who lost access from those with a stale draft."
+  },
+  "notification-recovery": {
+    "events": [
+      "reminder_requested",
+      "settings_returned",
+      "reminder_task_done"
+    ],
+    "view": "Funnel",
+    "analysis": "Compare explicit request to useful task in seven days. Treat settings return as optional and segment by initial permission. Do not substitute device tokens for people."
+  },
+  "widget-adoption": {
+    "events": [
+      "widget_preview",
+      "pin_outcome",
+      "widget_action_done"
+    ],
+    "view": "Funnel",
+    "analysis": "Measure completed widget actions per eligible assignment over 14 days. Show unknown pin outcomes separately. Exclude background refreshes from activity."
+  },
+  "feed-diversity": {
+    "events": [
+      "feed_candidates",
+      "feed_impression",
+      "feed_feedback"
+    ],
+    "view": "Trends",
+    "analysis": "Compare useful saves and hides with viewed positions. Compute distinct sources locally for the first ten items and send a bounded count only when allowed. Include empty feeds."
+  },
+  "loss-streaks": {
+    "events": [
+      "attempt_closed",
+      "help_choice",
+      "independent_clear"
+    ],
+    "view": "Funnel",
+    "analysis": "Start at the first eligible loss streak per challenge. Measure seven-day unassisted clears for all assigned players. Keep hint acceptance optional and split practice from ranked attempts."
+  },
+  "meta-trial-quality": {
+    "events": [
+      "trial_started",
+      "trial_qualified",
+      "first_paid"
+    ],
+    "view": "Funnel",
+    "analysis": "Compare first verified charges per mature trial by consented source. Keep the qualified proxy optional. Reconcile campaign cost against first payments and exclude renewals. This path never forwards data to Meta."
+  },
+  "ad-frequency": {
+    "events": [
+      "ad_opportunity",
+      "ad_impression",
+      "next_task_started"
+    ],
+    "view": "Experiment",
+    "analysis": "Compare next task and day-seven retention across assigned caps including people with no impression. Join eligible net ad proceeds and store adjustments outside the event count."
+  },
+  "review-prompts": {
+    "events": [
+      "review_eligible",
+      "review_api_requested",
+      "next_task_finished"
+    ],
+    "view": "Funnel",
+    "analysis": "Use eligibility to next task within 24 hours. Keep API attempts diagnostic. No event indicates a displayed review or submitted stars."
+  },
+  "referral-invites": {
+    "events": [
+      "invite_opened",
+      "invite_redeemed",
+      "shared_action_done"
+    ],
+    "view": "Group analysis",
+    "analysis": "Use an approved workspace grouping or aggregate on the backend. Inviter and recipient are different people. A same-person funnel will lose valid activations. Deduplicate rewards in the server ledger."
+  },
+  "rules-vs-ml": {
+    "events": [
+      "decision_context",
+      "rank_exposed",
+      "useful_action"
+    ],
+    "view": "Experiment",
+    "analysis": "Measure seven-day useful actions per assigned account, including fallback traffic. Break down cold starts and latency buckets. Keep scores and raw features outside event payloads."
+  }
+}

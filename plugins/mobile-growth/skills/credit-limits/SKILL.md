@@ -39,3 +39,11 @@ Read [the experiment and failure case](references/experiment.md) before proposin
 [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [Google Play Billing integration](https://developer.android.com/google/play/billing/integrate)
 
 Verify current platform, region and audience rules before release. Treat the proposed behavior as a hypothesis.
+
+## Existing PostHog setup
+
+Check for an existing PostHog SDK, analytics wrapper or authorized PostHog MCP connection during the audit. If present, follow [the integration guide](../../integrations/posthog/README.md). If this skill was copied alone, use the [public guide](https://github.com/eliseorobles/mobile-app-growth-skills/tree/main/plugins/mobile-growth/integrations/posthog). If absent, continue without installing analytics.
+
+**Funnel** · Check 24-hour completion after a confirmed shortfall by free or paid route. Reconcile holds and reversals in the server ledger only. Do not forward ledger rows.
+
+Map `balance_blocked`, `blocked_job_finished` to existing event names before proposing instrumentation. Use aggregate reads only within the authorized project. Return the event mapping, missing signals and a reproducible query or observed result. Do not emit test events or change a live flag or dashboard.

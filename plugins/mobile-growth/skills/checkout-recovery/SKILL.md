@@ -39,3 +39,11 @@ Read [the experiment and failure case](references/experiment.md) before proposin
 [StoreKit purchase results](https://developer.apple.com/documentation/storekit/product/purchaseresult) · [Google Play Billing integration](https://developer.android.com/google/play/billing/integrate) · [Google Play subscription policy](https://support.google.com/googleplay/android-developer/answer/9900533?hl=en)
 
 Verify current platform, region and audience rules before release. Treat the proposed behavior as a hypothesis.
+
+## Existing PostHog setup
+
+Check for an existing PostHog SDK, analytics wrapper or authorized PostHog MCP connection during the audit. If present, follow [the integration guide](../../integrations/posthog/README.md). If this skill was copied alone, use the [public guide](https://github.com/eliseorobles/mobile-app-growth-skills/tree/main/plugins/mobile-growth/integrations/posthog). If absent, continue without installing analytics.
+
+**Funnel** · Break down the first exit by normalized outcome. Exclude pending cases from voluntary exits, then check seven-day payment and task return separately. An access restore is not necessarily a new payment.
+
+Map `checkout_exit`, `access_confirmed`, `task_resumed` to existing event names before proposing instrumentation. Use aggregate reads only within the authorized project. Return the event mapping, missing signals and a reproducible query or observed result. Do not emit test events or change a live flag or dashboard.

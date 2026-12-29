@@ -39,3 +39,11 @@ Read [the experiment and failure case](references/experiment.md) before proposin
 [AdMob interstitial placements](https://support.google.com/admob/answer/6201362?hl=en) · [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 
 Verify current platform, region and audience rules before release. Treat the proposed behavior as a hypothesis.
+
+## Existing PostHog setup
+
+Check for an existing PostHog SDK, analytics wrapper or authorized PostHog MCP connection during the audit. If present, follow [the integration guide](../../integrations/posthog/README.md). If this skill was copied alone, use the [public guide](https://github.com/eliseorobles/mobile-app-growth-skills/tree/main/plugins/mobile-growth/integrations/posthog). If absent, continue without installing analytics.
+
+**Experiment** · Compare next task and day-seven retention across assigned caps including people with no impression. Join eligible net ad proceeds and store adjustments outside the event count.
+
+Map `ad_opportunity`, `ad_impression`, `next_task_started` to existing event names before proposing instrumentation. Use aggregate reads only within the authorized project. Return the event mapping, missing signals and a reproducible query or observed result. Do not emit test events or change a live flag or dashboard.
