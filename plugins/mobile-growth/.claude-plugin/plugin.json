@@ -1,0 +1,19 @@
+{
+  "name": "mobile-growth",
+  "version": "1.0.0",
+  "description": "15 Claude Code skills for mobile app growth on iOS and Android, from paywall timing and credit limits to retention and ad measurement.",
+  "author": {
+    "name": "Eliseo Robles"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/eliseorobles/mobile-app-growth-skills",
+  "keywords": [
+    "mobile-app-growth",
+    "ios",
+    "android",
+    "paywalls",
+    "subscriptions",
+    "retention",
+    "app-monetization"
+  ]
+}

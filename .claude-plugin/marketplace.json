@@ -1,0 +1,14 @@
+{
+  "name": "mobile-app-growth-skills",
+  "description": "15 Claude Code skills for mobile app growth on iOS and Android, from paywall timing and credit limits to retention and ad measurement.",
+  "owner": {
+    "name": "Eliseo Robles"
+  },
+  "plugins": [
+    {
+      "name": "mobile-growth",
+      "description": "15 Claude Code skills for mobile app growth on iOS and Android, from paywall timing and credit limits to retention and ad measurement.",
+      "source": "./plugins/mobile-growth"
+    }
+  ]
+}
